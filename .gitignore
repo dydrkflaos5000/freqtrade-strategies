@@ -1,0 +1,44 @@
+# ===========================================
+# freqtrade .gitignore - 민감 정보 + 불필요 파일 제외
+# ===========================================
+
+# 1) 거래 내역 (sqlite) - 백업 불필요
+tradesv3*.sqlite
+tradesv3*.sqlite-shm
+tradesv3*.sqlite-wal
+
+# 2) 백업 파일 (.bak, .last_result 등)
+*.bak
+*.bak.*
+.last_result.json
+*.log
+
+# 3) 다운로드 데이터 (OHLCV) - 재생성 가능
+user_data/data/
+
+# 4) 백테스트 결과 - 재생성 가능
+user_data/backtest_results/
+user_data/hyperopt_results/
+
+# 5) 민감 정보 (API 키, 비밀번호) - config.json은 .example로 대체
+user_data/config.json
+user_data/config*.json
+!user_data/config*.example.json
+
+# 6) venv + Python 캐시
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+
+# 7) 시스템
+.DS_Store
+Thumbs.db
+
+# 8) Freqtrade plot/profit PNG
+user_data/plot/
+*.png
+!docs/**/*.png
